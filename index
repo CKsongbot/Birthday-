@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!!</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #111;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        cursor: pointer;
+    }
+
+ /* Trendy candle */
+.candle {
+    width: 18px;
+    height: 85px;
+    margin: 0 auto -10px auto;
+    position: relative;
+    border-radius: 10px;
+
+    /* metallic spiral look */
+    background: linear-gradient(
+        135deg,
+        #f8f8f8 0%,
+        #d9d9d9 25%,
+        #ffffff 50%,
+        #cfcfcf 75%,
+        #f8f8f8 100%
+    );
+
+    box-shadow:
+        inset 0 0 6px rgba(0,0,0,0.25),
+        0 0 12px rgba(255, 215, 0, 0.15);
+}
+
+/* spiral ribbon effect */
+.candle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+
+    background: repeating-linear-gradient(
+        135deg,
+        rgba(255, 215, 0, 0.55) 0px,
+        rgba(255, 215, 0, 0.55) 5px,
+        transparent 5px,
+        transparent 10px
+    );
+
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* glossy highlight */
+.candle::after {
+    content: "";
+    position: absolute;
+
+    top: 2px;   /* moved DOWN inside candle */
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 2px;
+    height: 10px;
+
+    background: linear-gradient(to bottom, #444, #111);
+    border-radius: 2px;
+
+    z-index: 1;
+}/* Flame */
+.flame {
+    width: 14px;
+    height: 22px;
+    position: absolute;
+ z-index: 5;
+    left: 50%;
+     top: -20px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(circle, #fff 15%, orange 55%, red 90%);
+    border-radius: 50%;
+
+    animation: flicker 0.15s infinite alternate;
+
+    filter: drop-shadow(0 0 10px orange);
+    pointer-events: none;
+}
+/* Glow around flame */
+.flame::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 200, 0, 0.2);
+    border-radius: 50%;
+    filter: blur(6px);
+}
+.flame.out {
+    opacity: 0;
+    transform: scale(0.2);
+    animation: none !important;
+    transition: all 0.4s ease;
+}
+/* Flicker */
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1) rotate(-2deg);
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.12) rotate(2deg);
+        opacity: 1;
+    }
+}
+
+
+    #cakeView {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.layer {
+    position: relative;
+    height: 50px;
+    margin: 6px auto;
+    border-radius: 14px;
+    background: linear-gradient(to bottom, #4a2412, #1a0a05);
+    box-shadow: 
+        0 6px 12px rgba(0,0,0,0.5),
+        inset 0 -6px 0 rgba(0,0,0,0.3);
+
+}
+
+/* Cream filling */
+.layer::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 5%;
+    width: 90%;
+    height: 12px;
+    background: #f5d6a0;
+    border-radius: 10px;
+}
+
+/* Top glossy chocolate */
+.layer:first-of-type {
+    background: linear-gradient(to bottom, #2b0f0a, #000);
+}
+
+/* Shine effect */
+.layer:first-of-type::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 20%;
+    width: 60%;
+    height: 18px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    filter: blur(4px);
+}
+.cherries {
+    position: relative;
+    margin-top: -40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.cherry {
+    width: 14px;
+    height: 14px;
+    background: red;
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.4);
+}
+/* Drip container */
+.drips {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+overflow: visible;
+}
+
+/* Each drip */
+.drips span {
+    position: absolute;
+    background: linear-gradient(to bottom, #ffffff, #e6e6e6);
+    border-radius: 0 0 12px 12px;
+}
+
+/* Rounded drop at bottom */
+.drips span::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e6e6e6;
+    border-radius: 50%;
+}
+
+/* Different shapes (THIS is the important part) */
+.drips span:nth-child(1) {
+    left: 8%;
+    width: 10px;
+    height: 18px;
+}
+.drips span:nth-child(1)::after {
+    width: 10px;
+    height: 10px;
+}
+
+.drips span:nth-child(2) {
+    left: 28%;
+    width: 14px;
+    height: 28px;
+}
+.drips span:nth-child(2)::after {
+    width: 14px;
+    height: 14px;
+}
+
+.drips span:nth-child(3) {
+    left: 52%;
+    width: 8px;
+    height: 14px;
+}
+.drips span:nth-child(3)::after {
+    width: 8px;
+    height: 8px;
+}
+
+.drips span:nth-child(4) {
+    left: 72%;
+    width: 12px;
+    height: 22px;
+}
+.drips span:nth-child(4)::after {
+    width: 12px;
+    height: 12px;
+}
+    .message {
+        margin-top: 20px;
+        font-size: 24px;
+        display: none;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="startBirthday()">
+    <div id="candleOnly">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+        <p>Tap the candle 🎂</p>
+    </div>
+
+   <div id="cakeView">
+    <!-- Candle on top -->
+
+    <div class="candle" style="margin-bottom: -10px;">
+        <div class="flame"></div>
+    </div>
+
+    <!-- Cake layers (top to bottom) -->
+<!-- Top layer -->
+<div class="cherries">
+    <div class="cherry"></div>
+    <div class="cherry"></div>
+    <div class="cherry"></div>
+</div>
+<div class="layer" style="width:120px;">
+    <div class="drips">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+<div class="cherries">
+    <div class="cherry"></div>
+    <div class="cherry"></div>
+    <div class="cherry"></div>
+<div class="cherry"></div>
+</div>
+
+<!-- Middle layer -->
+<div class="layer" style="width:160px;">
+    <div class="drips">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+
+<div class="cherries">
+    <div class="cherry"></div>
+    <div class="cherry"></div>
+<div class="cherry"></div>
+<div class="cherry"></div>
+    <div class="cherry"></div>
+</div>
+
+<!-- Bottom layer -->
+<div class="layer" style="width:200px;">
+    <div class="drips">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</div>
+    <div class="message">🎉 Happy Birthday Mumma!! 🎉</div>
+</div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<audio id="sound" src="happy-birthday.mp3"></audio>
+<script>
+function startBirthday() {
+    document.getElementById("candleOnly").style.display = "none";
+    document.getElementById("cakeView").style.display = "flex";
+    document.querySelector(".message").style.display = "block";
+
+    const audio = document.getElementById("sound");
+    audio.currentTime = 0;
+    audio.play();
+
+    startConfetti();
+
+    // 🔥 START MICROPHONE BLOW DETECTION
+    enableBlowDetection();
+}
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+for (let i = 0; i < 150; i++) {
+    pieces.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 8 + 2,
+    speed: Math.random() * 3 + 1,
+    color: `hsl(${Math.random()*360}, 100%, 50%)`
+});
+}
+
+function startConfetti() {
+    function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+            ctx.fillStyle = p.color;   
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+
+            p.y += p.speed;
+
+            if (p.y > canvas.height) {
+                p.y = 0;
+                p.x = Math.random() * canvas.width;
+            }
+        });
+
+        requestAnimationFrame(update);
+    }
+    update();
+}
+function blowOutCandle() {
+    document.querySelectorAll(".flame").forEach(f => {
+        f.classList.add("out");
+    });
+}
+let audioContext;
+let micStream;
+let blown = false;
+let lastVolume = 0;
+async function enableBlowDetection() {
+    try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(micStream);
+        const analyser = audioContext.createAnalyser();
+
+        analyser.fftSize = 512;
+        source.connect(analyser);
+
+        const data = new Uint8Array(analyser.fftSize);
+
+        function detectBlow() {
+    analyser.getByteTimeDomainData(data);
+
+    let peak = 0;
+
+    for (let i = 0; i < data.length; i++) {
+        let v = Math.abs(data[i] - 128);
+        if (v > peak) peak = v;
+    }
+
+    // instant response (no lag smoothing)
+    const threshold = 6; // very sensitive (good for phones)
+
+    if (!blown && peak > threshold) {
+        blown = true;
+
+        blowOutCandle();
+
+        // faster reset so user can retry quickly
+        setTimeout(() => {
+            blown = false;
+        }, 1000);
+    }
+
+    requestAnimationFrame(detectBlow);
+}
+
+        detectBlow();
+
+    } catch (err) {
+        alert("Microphone access is required to blow the candle 🎤");
+        console.log(err);
+    }
+}
+</script>
+
+</body>
+</html>
